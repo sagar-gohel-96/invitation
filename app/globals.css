@@ -224,15 +224,26 @@ img { display: block; width: 100%; }
 .family-grid p { color: #77756c; font: italic 14px var(--font-display); margin: 0; }
 .family-amp { color: var(--gold); font: italic 33px var(--font-display); }
 .family-message { color: #77756c; font: italic 17px var(--font-display); margin-top: 40px; }
-.site-footer { background: #59634b; color: #fffdf7; padding: 56px 20px 20px; text-align: center; }
-.footer-flower { color: #e2cb95; }
-.site-footer > p:first-of-type { color: #e4d5b1; font-size: 8px; letter-spacing: .22em; margin: 15px 0; }
-.footer-names { font: 400 53px/.95 var(--font-display); letter-spacing: -.03em; }
-.footer-names i { color: #e2cb95; font-size: 39px; }
-.footer-hashtag { color: #f0dfb7; font: italic 16px var(--font-display); margin: 13px 0 19px; }
-.footer-links { align-items: center; color: #f3eddd; display: flex; font-size: 10px; gap: 12px; justify-content: center; }
-.whatsapp-link { align-items: center; border-bottom: 1px solid #c9a24d; color: #f4e6c4; display: inline-flex; font-size: 8px; gap: 10px; letter-spacing: .14em; margin-top: 22px; padding-bottom: 7px; }
-.footer-bottom { border-top: 1px solid rgba(255,253,247,.19); color: #dfd7c1; display: flex; font-size: 8px; justify-content: space-between; letter-spacing: .15em; margin-top: 47px; padding-top: 18px; }
+.site-footer { background: radial-gradient(ellipse at 50% 0, #38513f 0%, #20372b 72%); color: #fffdf7; overflow: hidden; padding: 64px 24px 28px; position: relative; text-align: center; }
+.site-footer::before { background-image: radial-gradient(circle,rgba(244,216,151,.55) 1px,transparent 2px); background-position: 8px 7px; background-size: 53px 34px; content: ''; height: 40px; left: 0; opacity: .45; pointer-events: none; position: absolute; right: 0; top: 0; }
+.footer-frame { border: 1px solid rgba(201,162,77,.35); margin: 0 auto; max-width: 920px; padding: 48px 32px 44px; position: relative; }
+.footer-frame::before { border: 1px solid rgba(201,162,77,.16); content: ''; inset: 9px; pointer-events: none; position: absolute; }
+.footer-crest { align-items: center; color: #e2cb95; display: flex; gap: 16px; justify-content: center; margin: 0 auto 18px; max-width: 240px; position: relative; }
+.footer-crest span { background: linear-gradient(90deg, transparent, rgba(226,203,149,.75)); flex: 1; height: 1px; }
+.footer-crest span:last-child { background: linear-gradient(270deg, transparent, rgba(226,203,149,.75)); }
+.footer-crest svg { flex: none; height: 30px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.25; width: 48px; }
+.footer-eyebrow { color: #e4d5b1; font-size: 9px; font-weight: 500; letter-spacing: .24em; margin: 0 0 14px; position: relative; }
+.footer-names { font: 400 clamp(48px, 7vw, 68px)/.95 var(--font-display); letter-spacing: -.03em; position: relative; }
+.footer-names i { color: #e2cb95; font-size: .78em; font-weight: 400; padding: 0 2px; }
+.footer-hashtag { color: #f0dfb7; font: italic 18px var(--font-display); letter-spacing: .03em; margin: 12px 0 20px; position: relative; }
+.footer-meta { align-items: center; color: #f3eddd; display: inline-flex; flex-wrap: wrap; font-size: 11px; gap: 12px; justify-content: center; letter-spacing: .12em; padding: 10px 22px; position: relative; text-transform: uppercase; border-top: 1px solid rgba(201,162,77,.24); border-bottom: 1px solid rgba(201,162,77,.24); }
+.footer-meta i { color: #c9a24d; font-size: 8px; font-style: normal; }
+.footer-nav { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; margin: 26px auto 0; position: relative; }
+.footer-nav a { color: #e8dec5; font-size: 9px; font-weight: 500; letter-spacing: .18em; position: relative; text-transform: uppercase; transition: color .2s; }
+.footer-nav a:hover { color: #f4dfaa; }
+.whatsapp-link { align-items: center; background: rgba(255,253,247,.06); border: 1px solid rgba(201,162,77,.7); color: #f4e6c4; display: inline-flex; font-size: 9px; font-weight: 600; gap: 10px; justify-content: center; letter-spacing: .16em; margin-top: 28px; padding: 14px 24px; position: relative; transition: background .25s, color .25s, border-color .25s; }
+.whatsapp-link:hover { background: #e2cb95; border-color: #e2cb95; color: #20372b; }
+.footer-bottom { border-top: 1px solid rgba(255,253,247,.16); color: #dfd7c1; display: flex; font-size: 9px; justify-content: space-between; letter-spacing: .16em; margin: 34px auto 0; max-width: 920px; padding-top: 18px; }
 .lightbox { align-items: center; background: rgba(22,25,21,.94); display: flex; inset: 0; justify-content: center; padding: 60px; position: fixed; z-index: 50; }
 .lightbox > img { max-height: 82vh; max-width: min(100%, 1000px); object-fit: contain; width: auto; }
 .lightbox-close, .lightbox-nav { align-items: center; background: transparent; border: 1px solid rgba(255,255,255,.5); color: white; cursor: pointer; display: flex; height: 44px; justify-content: center; position: absolute; width: 44px; }
@@ -287,8 +298,12 @@ img { display: block; width: 100%; }
   .family-grid > div:not(.family-amp) { padding: 25px 10px; }
   .family-amp { line-height: .8; }
   .family-section h2 { margin-bottom: 35px; }
-  .footer-links { flex-direction: column; gap: 9px; }
-  .footer-links > span { display: none; }
+  .site-footer { padding: 48px 18px 24px; }
+  .footer-frame { padding: 36px 20px 32px; }
+  .footer-meta { flex-direction: column; gap: 6px; padding: 12px 16px; }
+  .footer-meta i { display: none; }
+  .footer-nav { gap: 12px 18px; }
+  .whatsapp-link { width: 100%; max-width: 290px; }
   .lightbox { padding: 48px 18px; }
   .lightbox-nav { height: 38px; width: 38px; }
   .lightbox-prev { left: 9px; }
@@ -463,8 +478,6 @@ img { display: block; width: 100%; }
 .gallery-item::before { border: 1px solid rgba(255,248,225,.82); content: ''; inset: 8px; pointer-events: none; position: absolute; z-index: 1; }
 .rsvp-section { background-color: #f7e9e5; background-image: radial-gradient(ellipse at 0 100%,rgba(201,162,77,.1),transparent 40%); }
 .family-section { background-color: #fffdf7; }
-.site-footer { background: radial-gradient(ellipse at 50% 0, #38513f 0%, #20372b 72%); position: relative; }
-.site-footer::before { background-image: radial-gradient(circle,rgba(244,216,151,.65) 1px,transparent 2px); background-position: 8px 7px; background-size: 53px 34px; content: ''; height: 40px; left: 0; opacity: .55; position: absolute; right: 0; top: 0; }
 .journey-vine { bottom: 0; left: 6px; pointer-events: none; position: fixed; top: 72px; width: 40px; z-index: 6; }
 .journey-vine svg { height: 100%; overflow: visible; width: 100%; }
 .journey-vine path { fill: none; stroke: #c9a24d; stroke-linecap: round; stroke-opacity: .6; stroke-width: 1.2; }

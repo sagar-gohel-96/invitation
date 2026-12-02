@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, Flower2, MapPin, Menu, Music2, Sparkles, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, Flower2, MapPin, Menu, Music2, X } from 'lucide-react'
 
 const weddingDate = new Date('2027-04-21T00:00:00+05:30')
 const photos = [
@@ -208,7 +208,34 @@ export default function WeddingInvitation() {
       <section className="family-section section-pad"><Reveal><span className="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</span><h2>Our families,<br /><i>our greatest blessing.</i></h2><div className="family-grid"><div><span>THE BRIDE&apos;S FAMILY</span><h3>Vina&apos;s family</h3><p>with love and blessings</p></div><div className="family-amp">&</div><div><span>THE GROOM&apos;S FAMILY</span><h3>Sagar&apos;s family</h3><p>with love and blessings</p></div></div><div className="family-message">Your love, laughter, and blessings are the most cherished part of our day.</div></Reveal></section>
 
       <JourneyDivider />
-      <footer className="site-footer"><div className="footer-flower"><Sparkles size={22} strokeWidth={1} /></div><p>MADE OF LOVE, SHARED WITH YOU</p><div className="footer-names">Sagar <i>&</i> Vina</div><p className="footer-hashtag">#SagarAndVina2027</p><div className="footer-links">Mendarda · Gujarat, India</div><a className="whatsapp-link" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent('We are getting married! Join Sagar & Vina on 21 April 2027 in Mendarda. Details: ' + pageUrl)}`}>SHARE THE JOY ON WHATSAPP <ArrowRight size={14} /></a><div className="footer-bottom"><span>WITH LOVE, ALWAYS.</span><span>21 · 04 · 2027</span></div></footer>
+      <footer className="site-footer">
+        <div className="footer-frame">
+          <div className="footer-crest" aria-hidden="true">
+            <span />
+            <svg viewBox="0 0 64 40" fill="none">
+              <path d="M32 31c-2-9-10-16-20-16 2 8 8 13 20 16Zm0 0c2-9 10-16 20-16-2 8-8 13-20 16Zm0 0c-7-8-8-17 0-26 8 9 7 18 0 26Zm-15 2h30M25 36h14" />
+              <circle cx="32" cy="6" r="2" />
+            </svg>
+            <span />
+          </div>
+          <p className="footer-eyebrow">MADE OF LOVE, SHARED WITH YOU</p>
+          <div className="footer-names">Sagar <i>&</i> Vina</div>
+          <p className="footer-hashtag">#SagarAndVina2027</p>
+          <div className="footer-meta">
+            <span>21 April 2027</span>
+            <i aria-hidden="true">◆</i>
+            <span>Mendarda, Gujarat, India</span>
+          </div>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            {navItems.map(([label, href]) => (
+              <a key={href} href={href}>{label}</a>
+            ))}
+            <a href="#home">Back to top</a>
+          </nav>
+          <a className="whatsapp-link" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent('We are getting married! Join Sagar & Vina on 21 April 2027 in Mendarda. Details: ' + pageUrl)}`}>SHARE THE JOY ON WHATSAPP <ArrowRight size={14} /></a>
+        </div>
+        <div className="footer-bottom"><span>WITH LOVE, ALWAYS.</span><span>21 · 04 · 2027</span></div>
+      </footer>
 
       <AnimatePresence>{lightbox !== null && <motion.div className="lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLightbox(null)} role="dialog" aria-modal="true" aria-label="Photo viewer"><button className="lightbox-close" onClick={() => setLightbox(null)} aria-label="Close photo"><X /></button><button className="lightbox-nav lightbox-prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); setLightbox((lightbox + photos.length - 1) % photos.length) }}><ChevronDown /></button><img src={photos[lightbox].src} alt={photos[lightbox].alt} onClick={(e) => e.stopPropagation()} /><button className="lightbox-nav lightbox-next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); setLightbox((lightbox + 1) % photos.length) }}><ChevronDown /></button><span className="lightbox-count">{String(lightbox + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</span></motion.div>}</AnimatePresence>
       </main>
