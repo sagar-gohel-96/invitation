@@ -253,7 +253,7 @@ img { display: block; width: 100%; }
   .nav-links a { border-bottom: 1px solid #eee9de; padding: 15px 0; }
   .nav-links .nav-rsvp { align-self: flex-start; border: 1px solid var(--gold); margin-top: 12px; padding: 12px 15px; }
   .hero { min-height: min(760px, calc(100svh - 64px)); }
-  .hero-image { background-position: 57% center; }
+  .hero-image { background-position: 90% center; }
   .hero-scrim { background: linear-gradient(90deg, rgba(28,36,28,.58), rgba(28,36,28,.2)), linear-gradient(0deg, rgba(28,36,28,.36), transparent 50%); }
   .hero-content { align-items: center; padding: 60px 8%; }
   .hero h1 { font-size: clamp(76px, 18vw, 120px); }
@@ -363,6 +363,7 @@ img { display: block; width: 100%; }
 @keyframes invitation-pulse { 0%,100% { opacity: .58; } 50% { opacity: 1; } }
 .event-grid { grid-template-columns: minmax(280px, 520px); justify-content: center; }
 @media (max-width: 560px) {
+  .hero-image { background-position: 85% center; }
   .invitation-intro::before { inset: 11px; }
   .invitation-intro::after { inset: 17px; }
   .envelope-trigger { height: 225px; width: min(86vw, 350px); }
