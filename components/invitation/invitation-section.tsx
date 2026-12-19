@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { FloralSprig } from '@/components/assets/floral-sprig'
+import { Flourish } from '@/components/assets/flourish'
+import { LotusMandala } from '@/components/assets/lotus-mandala'
 import { PaisleyBand } from '@/components/assets/paisley-band'
 import { WaveDivider } from '@/components/assets/wave-divider'
 import { content } from '@/lib/content'
@@ -16,13 +19,32 @@ function Highlighted({ part }: { part: { before: string; highlight: string; afte
 
 function CoupleNamePlate({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <div className="relative flex w-full max-w-72 flex-col items-center gap-1 rounded-2xl border border-heading/25 bg-gradient-to-b from-white/80 to-peach/70 px-6 py-4 shadow-[0_10px_28px_-18px_color-mix(in_srgb,var(--heading)_65%,transparent)]">
+    <div className="relative isolate flex w-full max-w-80 flex-col items-center gap-2 py-4">
+      {/* Subtle centered floral mandala halo behind name (no box) */}
+      <LotusMandala
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-32 -translate-x-1/2 -translate-y-1/2 opacity-20"
+      />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-36 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--petal)_22%,transparent)_0%,transparent_70%)]"
       />
-      <span className="text-[11px] font-semibold tracking-[0.2em] text-heading/70">{label}</span>
-      {children}
+
+      {/* Eyebrow role label with fine gold hairlines */}
+      <div className="flex items-center gap-2">
+        <span className="h-px w-5 bg-gradient-to-r from-transparent to-accent/70" />
+        <span className="text-[11px] font-bold tracking-[0.22em] text-heading/80">{label}</span>
+        <span className="h-px w-5 bg-gradient-to-l from-transparent to-accent/70" />
+      </div>
+
+      {/* Name flanked by delicate botanical blossoms */}
+      <div className="flex items-center justify-center gap-2.5">
+        <FloralSprig className="h-7 w-12 shrink-0 -scale-x-100 opacity-90" />
+        {children}
+        <FloralSprig className="h-7 w-12 shrink-0 opacity-90" />
+      </div>
+
+      {/* Delicate filigree underline */}
+      <Flourish className="h-3.5 w-24 opacity-85" />
     </div>
   )
 }
@@ -35,7 +57,7 @@ export function InvitationSection() {
       <AwaitingBlock bg="cream" waveTo="peach" />
 
       <div className="px-4 pb-16 pt-6">
-        <div className="relative overflow-hidden rounded-[28px] border border-heading/15 p-2.5 text-heading shadow-[0_20px_48px_-24px_color-mix(in_srgb,var(--heading)_45%,transparent)]">
+        <div className="relative overflow-hidden rounded-[28px] border border-heading/15 p-2.5 text-heading shadow-[0_6px_18px_-12px_color-mix(in_srgb,var(--heading)_18%,transparent)]">
           <PaisleyBand className="absolute inset-0 h-full w-full" />
           <div className="relative flex flex-col items-center gap-5 rounded-[20px] border border-heading/10 bg-cream/95 px-5 py-9 backdrop-blur-sm">
             <div

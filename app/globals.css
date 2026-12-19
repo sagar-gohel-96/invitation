@@ -78,7 +78,7 @@
   --petal: #e99ba8;
   --on-dark: #2b1e14;
   --on-accent: #fffdf8;
-  --card-shadow: rgba(78, 52, 24, 0.24);
+  --card-shadow: rgba(78, 52, 24, 0.08);
 }
 
 :root[data-theme='rosewater'] {
@@ -93,7 +93,7 @@
   --petal: #e88c9e;
   --on-dark: #33171e;
   --on-accent: #fff9f7;
-  --card-shadow: rgba(88, 28, 42, 0.22);
+  --card-shadow: rgba(88, 28, 42, 0.08);
 }
 
 :root[data-theme='celadon'] {
@@ -108,13 +108,13 @@
   --petal: #f09fae;
   --on-dark: #172a23;
   --on-accent: #fbfdf9;
-  --card-shadow: rgba(24, 58, 44, 0.22);
+  --card-shadow: rgba(24, 58, 44, 0.08);
 }
 
 :root {
   --on-dark: var(--cream);
   --on-accent: var(--dark);
-  --card-shadow: rgba(0, 0, 0, 0.85);
+  --card-shadow: rgba(0, 0, 0, 0.28);
 
   /* shadcn compatibility, mapped onto the palette */
   --background: var(--dark);

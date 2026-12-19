@@ -5,54 +5,54 @@ import { useEffect, useRef, useState } from 'react'
 import { ElephantPair } from '@/components/assets/elephant-pair'
 import { GoldSparkles } from '@/components/assets/gold-sparkles'
 import { WaveDivider } from '@/components/assets/wave-divider'
-import { extras, toGujaratiDigits } from '@/lib/invitation-extras'
+import { extras } from '@/lib/invitation-extras'
 import { Divider } from './primitives'
 
 const TARGET = new Date(extras.countdown.target).getTime()
-const RADIUS = 42
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 function getParts(now: number) {
   const diff = Math.max(0, TARGET - now)
   const s = Math.floor(diff / 1000)
   return [
-    { value: Math.floor(s / 86400), max: 365 },
-    { value: Math.floor((s % 86400) / 3600), max: 24 },
-    { value: Math.floor((s % 3600) / 60), max: 60 },
-    { value: s % 60, max: 60 },
+    Math.floor(s / 86400),
+    Math.floor((s % 86400) / 3600),
+    Math.floor((s % 3600) / 60),
+    s % 60,
   ]
 }
 
-function CountdownTile({ value, max, label }: { value: number | null; max: number; label: string }) {
-  const progress = value === null ? 0 : Math.min(1, value / max)
+function DigitalUnit({ value, label }: { value: number | null; label: string }) {
+  const display = value === null ? '--' : String(value).padStart(2, '0')
   return (
-    <div className="relative flex flex-col items-center gap-2.5 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/75 px-2 pb-3.5 pt-3 shadow-[0_12px_28px_-18px_var(--card-shadow)] backdrop-blur-md">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/45 to-transparent"
-      />
-      <div className="relative aspect-square w-full max-w-[74px]">
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
-          <circle cx={50} cy={50} r={RADIUS} fill="none" stroke="var(--accent)" strokeOpacity={0.14} strokeWidth={4.5} />
-          <circle
-            cx={50}
-            cy={50}
-            r={RADIUS}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth={4.5}
-            strokeLinecap="round"
-            strokeDasharray={CIRCUMFERENCE}
-            strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
-            style={{ transition: 'stroke-dashoffset 0.6s ease', filter: 'drop-shadow(0 0 4px var(--accent))' }}
-          />
-        </svg>
-        <span className="absolute inset-0 flex items-center justify-center font-serif text-2xl font-bold tabular-nums text-accent">
-          {value === null ? '–' : toGujaratiDigits(String(value).padStart(2, '0'))}
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative flex h-16 w-full items-center justify-center overflow-hidden rounded-xl border border-accent/35 bg-dark/90 px-1.5 shadow-[inset_0_1px_4px_rgba(0,0,0,0.16)]">
+        {/* Subtle top gloss & split-flap center hairline */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-accent/10 to-transparent"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-x-1 top-1/2 h-px bg-accent/20" />
+
+        <span className="relative font-mono text-[26px] font-bold leading-none tracking-wider tabular-nums text-accent drop-shadow-[0_0_10px_color-mix(in_srgb,var(--accent)_45%,transparent)]">
+          {display}
         </span>
       </div>
-      <span className="text-xs font-semibold tracking-wide text-on-dark/90">{label}</span>
+      <span className="text-[11px] font-semibold tracking-wide text-on-dark/85">{label}</span>
     </div>
+  )
+}
+
+function ClockColon({ reduce }: { reduce: boolean | null }) {
+  return (
+    <motion.div
+      aria-hidden
+      className="flex flex-col items-center justify-center gap-1.5 pb-6"
+      animate={reduce ? undefined : { opacity: [1, 0.25, 1] }}
+      transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <span className="size-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--accent)]" />
+      <span className="size-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--accent)]" />
+    </motion.div>
   )
 }
 
@@ -71,7 +71,7 @@ export function CountdownSection() {
 
   const parts = now === null ? null : getParts(now)
   const label = parts
-    ? extras.countdown.units.map((u, i) => `${toGujaratiDigits(parts[i].value)} ${u}`).join(', ')
+    ? extras.countdown.units.map((u, i) => `${parts[i]} ${u}`).join(', ')
     : extras.countdown.title
 
   return (
@@ -84,11 +84,34 @@ export function CountdownSection() {
             {extras.countdown.title}
           </h2>
         </div>
+
         <Divider tone="dark" />
-        <div role="timer" aria-label={label} className="grid w-full grid-cols-4 gap-2.5 pt-1">
-          {extras.countdown.units.map((unit, i) => (
-            <CountdownTile key={unit} value={parts ? parts[i].value : null} max={parts ? parts[i].max : 1} label={unit} />
-          ))}
+
+        {/* Royal digital clock frame */}
+        <div className="relative w-full overflow-hidden rounded-3xl border border-accent/40 bg-dark-card/85 p-3.5 shadow-[0_8px_20px_-12px_var(--card-shadow)] backdrop-blur-md">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
+          />
+
+          <div className="mb-3 flex items-center justify-center">
+            <span className="rounded-full border border-accent/30 bg-dark/65 px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-accent">
+              {extras.countdown.dateLabel}
+            </span>
+          </div>
+
+          <div
+            role="timer"
+            aria-label={label}
+            className="grid w-full grid-cols-[1.15fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-1.5"
+          >
+            {extras.countdown.units.map((unit, i) => (
+              <div key={unit} className="contents">
+                <DigitalUnit value={parts ? parts[i] : null} label={unit} />
+                {i < extras.countdown.units.length - 1 && <ClockColon reduce={reduce} />}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

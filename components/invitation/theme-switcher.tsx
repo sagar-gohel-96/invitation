@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Palette, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 export type ThemeId =
@@ -99,6 +99,7 @@ function applyTheme(id: ThemeId) {
 export function ThemeSwitcher() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState<ThemeId>('emerald')
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -108,6 +109,24 @@ export function ThemeSwitcher() {
     setActive(initial)
     applyTheme(initial)
   }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (e: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
 
   const selectTheme = (id: ThemeId) => {
     setActive(id)
@@ -140,7 +159,7 @@ export function ThemeSwitcher() {
             className={cn(
               'flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left transition-all',
               selected
-                ? 'border-accent bg-accent/15 shadow-[0_0_14px_-6px_var(--accent)]'
+                ? 'border-accent bg-accent/15 shadow-[0_2px_8px_-4px_var(--accent)]'
                 : 'border-transparent bg-dark-card/55 hover:border-accent/35 hover:bg-dark-card',
             )}
           >
@@ -173,7 +192,7 @@ export function ThemeSwitcher() {
   )
 
   return (
-    <div className="fixed bottom-5 left-5 z-50 min-[480px]:left-[calc(50%-240px+1.25rem)]">
+    <div ref={containerRef} className="fixed bottom-5 left-5 z-50 min-[480px]:left-[calc(50%-240px+1.25rem)]">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -183,7 +202,7 @@ export function ThemeSwitcher() {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-label="Color theme options"
-            className="mb-3 w-[276px] overflow-hidden rounded-2xl border border-accent/45 bg-dark/95 p-2.5 text-on-dark shadow-[0_20px_50px_-12px_var(--card-shadow)] backdrop-blur-lg"
+            className="mb-3 w-[276px] overflow-hidden rounded-2xl border border-accent/45 bg-dark/95 p-2.5 text-on-dark shadow-[0_8px_24px_-10px_var(--card-shadow)] backdrop-blur-lg"
           >
             <div className="mb-1.5 flex items-center justify-between border-b border-accent/20 px-1.5 pb-2">
               <div className="flex items-center gap-1.5">
@@ -213,7 +232,7 @@ export function ThemeSwitcher() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Switch color theme"
-        className="flex h-12 items-center gap-2 rounded-full border-2 border-accent bg-dark/95 px-3.5 text-xs font-semibold text-accent shadow-[0_0_18px_-2px_color-mix(in_srgb,var(--accent)_55%,transparent)] backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="flex h-12 items-center gap-2 rounded-full border-2 border-accent bg-dark/95 px-3.5 text-xs font-semibold text-accent shadow-[0_4px_14px_-4px_color-mix(in_srgb,var(--accent)_30%,transparent)] backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span className="flex -space-x-1" aria-hidden>
           <span className="size-3.5 rounded-full border border-accent/50" style={{ backgroundColor: currentTheme.swatches[0] }} />

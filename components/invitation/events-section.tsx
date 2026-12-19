@@ -71,7 +71,7 @@ function TimelineCard({ event, isFirstInGroup }: { event: EventItem; isFirstInGr
       />
 
       {/* Modern horizontal glass-emerald card */}
-      <article className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/80 p-3.5 shadow-[0_10px_30px_-18px_var(--card-shadow)] backdrop-blur-md transition-colors duration-300 hover:border-accent/55 hover:bg-dark-card">
+      <article className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/80 p-3.5 shadow-[0_4px_14px_-10px_var(--card-shadow)] backdrop-blur-md transition-colors duration-300 hover:border-accent/55 hover:bg-dark-card">
         {/* Subtle top-left metallic sheen */}
         <div
           aria-hidden
@@ -79,7 +79,7 @@ function TimelineCard({ event, isFirstInGroup }: { event: EventItem; isFirstInGr
         />
 
         {/* Framed icon medallion */}
-        <div className="relative flex size-[72px] shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-gradient-to-br from-dark via-dark to-dark-card/60 p-2 shadow-inner">
+        <div className="relative flex size-[72px] shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-gradient-to-br from-dark via-dark to-dark-card/60 p-2">
           <Icon className="h-full w-full text-accent transition-transform duration-300 group-hover:scale-105" />
           <span className="absolute -left-1.5 -top-1.5 rounded-md border border-accent/35 bg-dark px-1.5 py-0.5 font-serif text-[10px] font-bold leading-none text-accent/90">
             {num}
@@ -194,7 +194,7 @@ export function EventsSection() {
             className={cn(
               'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
               activeDate === 'ALL'
-                ? 'border-accent bg-accent text-on-accent shadow-[0_0_16px_-4px_color-mix(in_srgb,var(--accent)_75%,transparent)]'
+                ? 'border-accent bg-accent text-on-accent shadow-[0_2px_8px_-4px_color-mix(in_srgb,var(--accent)_40%,transparent)]'
                 : 'border-accent/25 bg-dark-card/60 text-on-dark/80 hover:border-accent/55 hover:text-on-dark',
             )}
           >
@@ -212,7 +212,7 @@ export function EventsSection() {
                 className={cn(
                   'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                   selected
-                    ? 'border-accent bg-accent text-on-accent shadow-[0_0_16px_-4px_color-mix(in_srgb,var(--accent)_75%,transparent)]'
+                    ? 'border-accent bg-accent text-on-accent shadow-[0_2px_8px_-4px_color-mix(in_srgb,var(--accent)_40%,transparent)]'
                     : 'border-accent/25 bg-dark-card/60 text-on-dark/80 hover:border-accent/55 hover:text-on-dark',
                 )}
               >

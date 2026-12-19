@@ -53,7 +53,7 @@ export function MusicToggle() {
       onClick={toggle}
       aria-pressed={playing}
       aria-label={playing ? 'સંગીત બંધ કરો' : 'સંગીત ચાલુ કરો'}
-      className="fixed bottom-5 right-5 z-50 flex size-12 items-center justify-center rounded-full border-2 border-accent bg-dark shadow-[0_0_18px_-2px_color-mix(in_srgb,var(--accent)_55%,transparent)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent min-[480px]:right-[calc(50%-240px+1.25rem)]"
+      className="fixed bottom-5 right-5 z-50 flex size-12 items-center justify-center rounded-full border-2 border-accent bg-dark shadow-[0_4px_14px_-4px_color-mix(in_srgb,var(--accent)_30%,transparent)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent min-[480px]:right-[calc(50%-240px+1.25rem)]"
     >
       <span aria-hidden className="flex h-4 items-end gap-[3px]">
         {BARS.map((delay, i) => (

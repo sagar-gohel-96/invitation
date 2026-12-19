@@ -2,8 +2,8 @@
 
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { FloralSprig } from '@/components/assets/floral-sprig'
 import { Flourish } from '@/components/assets/flourish'
-import { Peacock } from '@/components/assets/peacock'
 import { WaveDivider } from '@/components/assets/wave-divider'
 import { content } from '@/lib/content'
 import { cn } from '@/lib/utils'
@@ -62,7 +62,7 @@ export function Emblem({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
 
 export function TicketBadge({ children }: { children: ReactNode }) {
   return (
-    <div className="relative rounded-full border border-accent/45 bg-accent/10 px-6 py-2 shadow-[0_0_20px_-8px_color-mix(in_srgb,var(--accent)_70%,transparent)] backdrop-blur-sm">
+    <div className="relative rounded-full border border-accent/45 bg-accent/10 px-6 py-2 shadow-[0_2px_10px_-6px_color-mix(in_srgb,var(--accent)_35%,transparent)] backdrop-blur-sm">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
@@ -74,30 +74,63 @@ export function TicketBadge({ children }: { children: ReactNode }) {
 
 export function ArchChipGrid({ names }: { names: readonly string[] }) {
   return (
-    <motion.ul
-      className="grid w-full grid-cols-2 gap-2.5"
+    <motion.div
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.12 }}
-      variants={{ show: { transition: { staggerChildren: 0.06 } } }}
+      variants={{ show: { transition: { staggerChildren: 0.045 } } }}
+      className="relative w-full overflow-hidden rounded-[26px] border border-heading/20 bg-gradient-to-b from-white/85 via-cream/90 to-peach/65 p-1.5 shadow-[0_4px_14px_-10px_color-mix(in_srgb,var(--heading)_18%,transparent)] backdrop-blur-sm"
     >
-      {names.map((name) => (
-        <motion.li
-          key={name}
-          variants={{
-            hidden: { opacity: 0, y: 14, scale: 0.97 },
-            show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
-          }}
-          className="relative flex min-h-16 flex-col items-center justify-center overflow-hidden rounded-2xl border border-heading/15 bg-white/65 px-3 py-3 text-center text-[13px] font-bold leading-snug text-body shadow-[0_6px_18px_-14px_color-mix(in_srgb,var(--heading)_65%,transparent)] backdrop-blur-sm transition-colors hover:border-heading/35 odd:last:col-span-2"
-        >
-          <span
-            aria-hidden
-            className="mb-1 size-1 rotate-45 bg-accent"
-          />
-          {name}
-        </motion.li>
-      ))}
-    </motion.ul>
+      <div className="relative rounded-[20px] border border-accent/45 px-3 py-4">
+        {/* Top metallic gold shimmer line */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
+        />
+
+        {/* Delicate letterpress corner ticks */}
+        <span aria-hidden className="pointer-events-none absolute left-2.5 top-2.5 size-2.5 border-l border-t border-accent/65" />
+        <span aria-hidden className="pointer-events-none absolute right-2.5 top-2.5 size-2.5 border-r border-t border-accent/65" />
+        <span aria-hidden className="pointer-events-none absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-accent/65" />
+        <span aria-hidden className="pointer-events-none absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-accent/65" />
+
+        <ul className="relative grid w-full grid-cols-2">
+          {names.map((name, idx) => {
+            const isOddLast = names.length % 2 === 1 && idx === names.length - 1
+            const hasVerticalDivider = idx % 2 === 0 && !isOddLast
+            const hasBottomDivider = idx < names.length - (names.length % 2 === 1 ? 1 : 2)
+
+            return (
+              <motion.li
+                key={name}
+                variants={{
+                  hidden: { opacity: 0, y: 10 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
+                }}
+                className={cn(
+                  'relative flex flex-col items-center justify-center px-2.5 py-3 text-center text-[13px] font-bold leading-snug text-body odd:last:col-span-2',
+                  hasVerticalDivider &&
+                    'before:pointer-events-none before:absolute before:inset-y-2 before:right-0 before:w-px before:bg-gradient-to-b before:from-transparent before:via-heading/15 before:to-transparent',
+                  hasBottomDivider &&
+                    'after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-heading/12 after:to-transparent',
+                )}
+              >
+                <span aria-hidden className="mb-1 flex items-center gap-1 text-accent">
+                  <span className="h-px w-3 bg-accent/45" />
+                  <span className="size-1 rotate-45 bg-accent" />
+                  <span className="h-px w-3 bg-accent/45" />
+                </span>
+                <span className="text-balance">{name}</span>
+              </motion.li>
+            )
+          })}
+        </ul>
+
+        <div className="mt-2 flex justify-center">
+          <Flourish className="h-3.5 w-20 opacity-80" />
+        </div>
+      </div>
+    </motion.div>
   )
 }
 
@@ -112,14 +145,14 @@ export function SectionHeading({ children, className, id }: { children: ReactNod
 export function AwaitingBlock({ bg = 'cream', waveTo }: { bg?: 'cream' | 'peach'; waveTo?: PaletteVar }) {
   return (
     <div className={bg === 'cream' ? 'bg-cream' : 'bg-peach'}>
-      <div className="px-5 py-6">
-        <div className="flex items-center justify-center gap-3 rounded-2xl border border-heading/12 bg-white/55 px-4 py-3.5 shadow-[0_8px_24px_-18px_color-mix(in_srgb,var(--heading)_55%,transparent)] backdrop-blur-sm">
-          <Peacock className="h-12 w-16 shrink-0" />
+      <div className="px-5 py-5">
+        <div className="flex items-center justify-center gap-3 rounded-2xl border border-heading/12 bg-white/55 px-4 py-3.5 shadow-[0_4px_12px_-10px_color-mix(in_srgb,var(--heading)_16%,transparent)] backdrop-blur-sm">
+          <FloralSprig className="h-7 w-12 shrink-0 -scale-x-100" />
           <div className="flex flex-col items-center gap-0.5 text-center">
             <p className="font-serif text-base font-bold text-heading">{content.awaiting.label}</p>
             <p className="text-pretty text-sm font-medium leading-relaxed text-body/90">{content.awaiting.name}</p>
           </div>
-          <Peacock className="h-12 w-16 shrink-0 -scale-x-100" />
+          <FloralSprig className="h-7 w-12 shrink-0" />
         </div>
       </div>
       {waveTo && <WaveDivider fill={waveTo} />}

@@ -31,13 +31,13 @@ function ScrollHint() {
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-0 bottom-14 z-20 flex justify-center"
+      className="absolute inset-x-0 bottom-12 z-20 flex justify-center"
       initial={{ opacity: 0 }}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.4, delay: visible ? 1.5 : 0 }}
     >
       <motion.div
-        className="flex flex-col items-center gap-0.5 rounded-full border border-accent/25 bg-dark/50 px-3.5 py-1.5 text-accent backdrop-blur-sm"
+        className="flex flex-col items-center gap-0.5 rounded-full border border-accent/30 bg-dark/80 px-3.5 py-1.5 text-accent backdrop-blur-sm"
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
       >
@@ -52,7 +52,7 @@ export function HeroSection() {
   const { hero } = content
 
   return (
-    <header className="jaali jaali-dark relative isolate flex min-h-svh flex-col overflow-hidden bg-dark">
+    <header className="jaali jaali-dark relative isolate flex min-h-[min(760px,100svh)] flex-col overflow-hidden bg-dark">
       {/* Soft top-center ambient gold glow */}
       <div
         aria-hidden
@@ -70,17 +70,17 @@ export function HeroSection() {
         <MarigoldToran className="w-full" />
       </motion.div>
 
-      <div className="relative z-10 flex flex-1 items-center justify-center px-5 pb-32 pt-24">
+      <div className="relative z-10 flex flex-1 items-center justify-center px-5 pb-24 pt-20">
         <motion.div custom={0} variants={reveal} initial="hidden" animate="show" className="relative w-[84%]">
           {/* Modern double-hairline royal arch card */}
-          <div className="arch-tall relative border border-accent/55 bg-dark-card/55 p-1.5 shadow-[0_24px_60px_-18px_var(--card-shadow),0_0_48px_-16px_color-mix(in_srgb,var(--accent)_45%,transparent)] backdrop-blur-md">
+          <div className="arch-tall relative border border-accent/55 bg-dark-card/55 p-1.5 shadow-[0_8px_22px_-12px_var(--card-shadow)] backdrop-blur-md">
             <div className="arch-tall relative flex flex-col items-center gap-4 overflow-hidden border border-accent/30 bg-gradient-to-b from-dark-card/85 via-dark/70 to-dark-card/90 px-5 pb-9 pt-10 text-center">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/65 to-transparent"
               />
 
-              <JharokhaGanesh className="h-32 w-28 drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]" />
+              <JharokhaGanesh className="h-32 w-28 drop-shadow-[0_4px_12px_var(--card-shadow)]" />
               <span className="sr-only">શ્રી ગણેશ</span>
 
               <motion.div custom={1} variants={reveal} initial="hidden" animate="show" className="flex flex-col items-center gap-1">
@@ -107,8 +107,8 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <Peacock className="absolute bottom-9 left-0 z-10 h-20 w-24 drop-shadow-md" />
-      <Peacock className="absolute bottom-9 right-0 z-10 h-20 w-24 -scale-x-100 drop-shadow-md" />
+      <Peacock className="absolute bottom-8 left-0 z-10 h-20 w-24 drop-shadow-md" />
+      <Peacock className="absolute bottom-8 right-0 z-10 h-20 w-24 -scale-x-100 drop-shadow-md" />
       <ScrollHint />
       <WaveDivider fill="cream" className="relative z-10" />
     </header>

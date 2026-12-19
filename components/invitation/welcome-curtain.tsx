@@ -120,7 +120,7 @@ export function WelcomeCurtain() {
         {/* Left pleated drape panel */}
         <motion.div
           aria-hidden
-          className="absolute inset-y-0 -left-4 z-10 w-[calc(50%+16px)] origin-top-left border-r-2 border-accent/70 shadow-[12px_0_32px_rgba(0,0,0,0.45)]"
+          className="absolute inset-y-0 -left-4 z-10 w-[calc(50%+16px)] origin-top-left border-r-2 border-accent/70 shadow-[4px_0_16px_rgba(0,0,0,0.2)]"
           style={{ backgroundImage: `${CURTAIN_SHEEN}, ${CURTAIN_FOLDS}` }}
           initial={{ x: '0%', skewY: 0, scaleX: 1 }}
           animate={opening ? { x: '-102%', skewY: -2, scaleX: 0.78 } : { x: '0%', skewY: 0, scaleX: 1 }}
@@ -137,7 +137,7 @@ export function WelcomeCurtain() {
         {/* Right pleated drape panel */}
         <motion.div
           aria-hidden
-          className="absolute inset-y-0 -right-4 z-10 w-[calc(50%+16px)] origin-top-right border-l-2 border-accent/70 shadow-[-12px_0_32px_rgba(0,0,0,0.45)]"
+          className="absolute inset-y-0 -right-4 z-10 w-[calc(50%+16px)] origin-top-right border-l-2 border-accent/70 shadow-[-4px_0_16px_rgba(0,0,0,0.2)]"
           style={{ backgroundImage: `${CURTAIN_SHEEN}, ${CURTAIN_FOLDS}` }}
           initial={{ x: '0%', skewY: 0, scaleX: 1 }}
           animate={opening ? { x: '102%', skewY: 2, scaleX: 0.78 } : { x: '0%', skewY: 0, scaleX: 1 }}
@@ -163,7 +163,7 @@ export function WelcomeCurtain() {
                 initial={{ opacity: 0, scale: 0.93 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                className="relative flex size-40 items-center justify-center rounded-full bg-dark/65 shadow-[0_14px_40px_-10px_var(--card-shadow)] backdrop-blur-md"
+                className="relative flex size-40 items-center justify-center rounded-full bg-dark/65 shadow-[0_6px_18px_-10px_var(--card-shadow)] backdrop-blur-md"
               >
                 <svg viewBox="0 0 160 160" fill="none" aria-hidden className="absolute inset-0 size-full text-accent">
                   <motion.circle
