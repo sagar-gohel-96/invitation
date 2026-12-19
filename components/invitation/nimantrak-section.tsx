@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Download, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { MarigoldToran } from '@/components/assets/marigold-toran'
 import { PaisleyBand } from '@/components/assets/paisley-band'
 import { Peacock } from '@/components/assets/peacock'
@@ -56,16 +56,27 @@ export function NimantrakSection() {
             ))}
           </div>
 
-          <a
-            href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-serif text-base font-bold text-on-accent shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--accent)_75%,transparent)] transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <MessageCircle aria-hidden className="size-5" />
-            {extras.nimantrak.rsvp}
-            <span className="sr-only"> (WhatsApp)</span>
-          </a>
+          <div className="flex w-full flex-col gap-2.5">
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-serif text-base font-bold text-on-accent shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--accent)_75%,transparent)] transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <MessageCircle aria-hidden className="size-5" />
+              {extras.nimantrak.rsvp}
+              <span className="sr-only"> (WhatsApp)</span>
+            </a>
+
+            <a
+              href="/wedding-invitation.pdf"
+              download="Sagar-Vina-Wedding-Invitation.pdf"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-accent/45 bg-dark/60 px-6 py-2.5 font-serif text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Download aria-hidden className="size-4" />
+              {extras.nimantrak.downloadPdf}
+            </a>
+          </div>
         </div>
 
         {/* Closing floral toran & royal peacocks */}

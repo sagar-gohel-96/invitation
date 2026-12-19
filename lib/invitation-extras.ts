@@ -15,6 +15,7 @@ export const extras = {
   },
   nimantrak: {
     rsvp: 'અમે આવીશું',
+    downloadPdf: 'કંકોત્રી PDF ડાઉનલોડ કરો',
     closing: 'આપ સૌની રાહ જોઈ રહ્યા છીએ',
   },
 } as const

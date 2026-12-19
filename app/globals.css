@@ -140,6 +140,7 @@
 @theme inline {
   --font-sans: var(--font-noto-gujarati), 'Noto Sans Gujarati', sans-serif;
   --font-serif: var(--font-noto-serif-gujarati), 'Noto Serif Gujarati', serif;
+  --font-cursive: var(--font-great-vibes), 'Great Vibes', 'Brush Script MT', 'Apple Chancery', cursive;
 
   --color-dark: var(--dark);
   --color-dark-card: var(--dark-card);

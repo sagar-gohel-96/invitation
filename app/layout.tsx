@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Noto_Sans_Gujarati, Noto_Serif_Gujarati } from 'next/font/google'
+import { Great_Vibes, Noto_Sans_Gujarati, Noto_Serif_Gujarati } from 'next/font/google'
 import { content } from '@/lib/content'
 import './globals.css'
 
@@ -15,6 +15,13 @@ const notoSerifGujarati = Noto_Serif_Gujarati({
   subsets: ['gujarati', 'latin'],
   weight: ['400', '600', '700'],
   variable: '--font-noto-serif-gujarati',
+  display: 'swap',
+})
+
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-great-vibes',
   display: 'swap',
 })
 
@@ -44,8 +51,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="gu" className={`${notoGujarati.variable} ${notoSerifGujarati.variable} bg-background`}>
-      <body className="antialiased">
+    <html
+      lang="gu"
+      suppressHydrationWarning
+      className={`${notoGujarati.variable} ${notoSerifGujarati.variable} ${greatVibes.variable} bg-background`}
+    >
+      <body className="antialiased" suppressHydrationWarning>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
