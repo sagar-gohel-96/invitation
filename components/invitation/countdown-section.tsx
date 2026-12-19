@@ -26,7 +26,7 @@ function getParts(now: number) {
 function CountdownTile({ value, max, label }: { value: number | null; max: number; label: string }) {
   const progress = value === null ? 0 : Math.min(1, value / max)
   return (
-    <div className="relative flex flex-col items-center gap-2.5 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/75 px-2 pb-3.5 pt-3 shadow-[0_12px_28px_-18px_rgba(0,0,0,0.85)] backdrop-blur-md">
+    <div className="relative flex flex-col items-center gap-2.5 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/75 px-2 pb-3.5 pt-3 shadow-[0_12px_28px_-18px_var(--card-shadow)] backdrop-blur-md">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/45 to-transparent"
@@ -51,7 +51,7 @@ function CountdownTile({ value, max, label }: { value: number | null; max: numbe
           {value === null ? '–' : toGujaratiDigits(String(value).padStart(2, '0'))}
         </span>
       </div>
-      <span className="text-xs font-semibold tracking-wide text-cream/90">{label}</span>
+      <span className="text-xs font-semibold tracking-wide text-on-dark/90">{label}</span>
     </div>
   )
 }

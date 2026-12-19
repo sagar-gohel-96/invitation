@@ -73,7 +73,7 @@ export function HeroSection() {
       <div className="relative z-10 flex flex-1 items-center justify-center px-5 pb-32 pt-24">
         <motion.div custom={0} variants={reveal} initial="hidden" animate="show" className="relative w-[84%]">
           {/* Modern double-hairline royal arch card */}
-          <div className="arch-tall relative border border-accent/55 bg-dark-card/55 p-1.5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.85),0_0_48px_-16px_color-mix(in_srgb,var(--accent)_45%,transparent)] backdrop-blur-md">
+          <div className="arch-tall relative border border-accent/55 bg-dark-card/55 p-1.5 shadow-[0_24px_60px_-18px_var(--card-shadow),0_0_48px_-16px_color-mix(in_srgb,var(--accent)_45%,transparent)] backdrop-blur-md">
             <div className="arch-tall relative flex flex-col items-center gap-4 overflow-hidden border border-accent/30 bg-gradient-to-b from-dark-card/85 via-dark/70 to-dark-card/90 px-5 pb-9 pt-10 text-center">
               <div
                 aria-hidden
@@ -93,9 +93,9 @@ export function HeroSection() {
               </motion.div>
 
               <motion.div custom={3} variants={reveal} initial="hidden" animate="show" className="flex w-full flex-col items-center gap-3 pt-1">
-                <p className="font-serif text-3xl font-bold tracking-wide text-cream drop-shadow-sm">{hero.groom}</p>
+                <p className="font-serif text-3xl font-bold tracking-wide text-on-dark drop-shadow-sm">{hero.groom}</p>
                 <Emblem tone="dark" />
-                <p className="font-serif text-3xl font-bold tracking-wide text-cream drop-shadow-sm">{hero.bride}</p>
+                <p className="font-serif text-3xl font-bold tracking-wide text-on-dark drop-shadow-sm">{hero.bride}</p>
               </motion.div>
             </div>
           </div>

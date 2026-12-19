@@ -2,8 +2,9 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-/* Royal Emerald & Gold — swap the palette here only */
-:root {
+/* Royal Emerald & Gold (default) + curated royal heritage themes */
+:root,
+:root[data-theme='emerald'] {
   --dark: #0f2a24;
   --dark-card: #17382f;
   --accent: #e6c27a;
@@ -14,6 +15,106 @@
   --body: #1c2b25;
   --petal: #f2a7b5;
   --white: #ffffff;
+}
+
+:root[data-theme='maroon'] {
+  --dark: #2c0d16;
+  --dark-card: #3e1420;
+  --accent: #e8c57c;
+  --cream: #faf3ea;
+  --peach: #f4e6e1;
+  --card-tint: #ecd8d1;
+  --heading: #6d1c30;
+  --body: #2b151a;
+  --petal: #f3a6b4;
+}
+
+:root[data-theme='peacock'] {
+  --dark: #0e1c32;
+  --dark-card: #162a47;
+  --accent: #ecc982;
+  --cream: #f8f4eb;
+  --peach: #e9edf4;
+  --card-tint: #dbe2ee;
+  --heading: #1c3c68;
+  --body: #172130;
+  --petal: #f0adc0;
+}
+
+:root[data-theme='plum'] {
+  --dark: #291322;
+  --dark-card: #3a1c30;
+  --accent: #ecc48b;
+  --cream: #fbf4f0;
+  --peach: #f4e7e9;
+  --card-tint: #ebd7da;
+  --heading: #682a48;
+  --body: #2a1822;
+  --petal: #f4a8b8;
+}
+
+:root[data-theme='sandalwood'] {
+  --dark: #221912;
+  --dark-card: #33251b;
+  --accent: #e8c47a;
+  --cream: #faf4e8;
+  --peach: #f1e7d7;
+  --card-tint: #e6d9c3;
+  --heading: #624324;
+  --body: #261d15;
+  --petal: #f1a9b4;
+}
+
+/* Light heritage palettes */
+:root[data-theme='ivory'] {
+  --dark: #f5ecdc;
+  --dark-card: #fdf9f1;
+  --accent: #8c5f18;
+  --cream: #fffdf8;
+  --peach: #efe3cf;
+  --card-tint: #e6d7be;
+  --heading: #734912;
+  --body: #2f2218;
+  --petal: #e99ba8;
+  --on-dark: #2b1e14;
+  --on-accent: #fffdf8;
+  --card-shadow: rgba(78, 52, 24, 0.24);
+}
+
+:root[data-theme='rosewater'] {
+  --dark: #faecea;
+  --dark-card: #fff8f7;
+  --accent: #8a243b;
+  --cream: #fffbfa;
+  --peach: #f4e0de;
+  --card-tint: #ebd0cd;
+  --heading: #7a1e33;
+  --body: #351820;
+  --petal: #e88c9e;
+  --on-dark: #33171e;
+  --on-accent: #fff9f7;
+  --card-shadow: rgba(88, 28, 42, 0.22);
+}
+
+:root[data-theme='celadon'] {
+  --dark: #ebf2eb;
+  --dark-card: #f8fbf7;
+  --accent: #1d5a45;
+  --cream: #fbfcfa;
+  --peach: #dfeade;
+  --card-tint: #d2e1d1;
+  --heading: #194d3b;
+  --body: #1a2d26;
+  --petal: #f09fae;
+  --on-dark: #172a23;
+  --on-accent: #fbfdf9;
+  --card-shadow: rgba(24, 58, 44, 0.22);
+}
+
+:root {
+  --on-dark: var(--cream);
+  --on-accent: var(--dark);
+  --card-shadow: rgba(0, 0, 0, 0.85);
 
   /* shadcn compatibility, mapped onto the palette */
   --background: var(--dark);
@@ -50,6 +151,8 @@
   --color-body: var(--body);
   --color-petal: var(--petal);
   --color-white: var(--white);
+  --color-on-dark: var(--on-dark);
+  --color-on-accent: var(--on-accent);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -126,7 +229,7 @@
 }
 
 .shimmer-text {
-  background-image: linear-gradient(110deg, var(--accent) 38%, var(--cream) 50%, var(--accent) 62%);
+  background-image: linear-gradient(110deg, var(--accent) 38%, var(--on-dark) 50%, var(--accent) 62%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;

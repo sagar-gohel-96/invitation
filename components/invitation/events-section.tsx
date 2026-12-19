@@ -71,7 +71,7 @@ function TimelineCard({ event, isFirstInGroup }: { event: EventItem; isFirstInGr
       />
 
       {/* Modern horizontal glass-emerald card */}
-      <article className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/80 p-3.5 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-md transition-colors duration-300 hover:border-accent/55 hover:bg-dark-card">
+      <article className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-accent/25 bg-dark-card/80 p-3.5 shadow-[0_10px_30px_-18px_var(--card-shadow)] backdrop-blur-md transition-colors duration-300 hover:border-accent/55 hover:bg-dark-card">
         {/* Subtle top-left metallic sheen */}
         <div
           aria-hidden
@@ -91,13 +91,13 @@ function TimelineCard({ event, isFirstInGroup }: { event: EventItem; isFirstInGr
           <h3 className="font-serif text-xl font-bold leading-snug text-accent">{event.title}</h3>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-cream">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-on-dark">
               <Clock className="size-3 shrink-0 text-accent" aria-hidden />
               {cleanTime(event.time)}
             </span>
           </div>
 
-          <p className="inline-flex items-center gap-1.5 text-xs text-cream/75">
+          <p className="inline-flex items-center gap-1.5 text-xs text-on-dark/75">
             <CalendarDays className="size-3 shrink-0 text-accent/70" aria-hidden />
             <span>{event.date}</span>
           </p>
@@ -150,7 +150,7 @@ export function EventsSection() {
       <div className="relative flex flex-col items-center gap-7 px-5 pb-16 pt-8">
         {/* Sacred invocations & verse */}
         <FadeUp className="flex flex-col items-center gap-3 text-center">
-          <div className="flex flex-col gap-0.5 text-sm font-bold tracking-wide text-cream/95">
+          <div className="flex flex-col gap-0.5 text-sm font-bold tracking-wide text-on-dark/95">
             {events.invocations.map((line) => (
               <p key={line}>{line}</p>
             ))}
@@ -194,8 +194,8 @@ export function EventsSection() {
             className={cn(
               'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
               activeDate === 'ALL'
-                ? 'border-accent bg-accent text-dark shadow-[0_0_16px_-4px_color-mix(in_srgb,var(--accent)_75%,transparent)]'
-                : 'border-accent/25 bg-dark-card/60 text-cream/80 hover:border-accent/55 hover:text-cream',
+                ? 'border-accent bg-accent text-on-accent shadow-[0_0_16px_-4px_color-mix(in_srgb,var(--accent)_75%,transparent)]'
+                : 'border-accent/25 bg-dark-card/60 text-on-dark/80 hover:border-accent/55 hover:text-on-dark',
             )}
           >
             બધા ({toGujaratiDigits(events.list.length)})
@@ -212,8 +212,8 @@ export function EventsSection() {
                 className={cn(
                   'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
                   selected
-                    ? 'border-accent bg-accent text-dark shadow-[0_0_16px_-4px_color-mix(in_srgb,var(--accent)_75%,transparent)]'
-                    : 'border-accent/25 bg-dark-card/60 text-cream/80 hover:border-accent/55 hover:text-cream',
+                    ? 'border-accent bg-accent text-on-accent shadow-[0_0_16px_-4px_color-mix(in_srgb,var(--accent)_75%,transparent)]'
+                    : 'border-accent/25 bg-dark-card/60 text-on-dark/80 hover:border-accent/55 hover:text-on-dark',
                 )}
               >
                 {shortDayLabel(date)}

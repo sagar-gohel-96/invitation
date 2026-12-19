@@ -67,7 +67,7 @@ export function TicketBadge({ children }: { children: ReactNode }) {
         aria-hidden
         className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
       />
-      <p className="relative text-sm font-semibold tracking-wide text-cream">{children}</p>
+      <p className="relative text-sm font-semibold tracking-wide text-on-dark">{children}</p>
     </div>
   )
 }

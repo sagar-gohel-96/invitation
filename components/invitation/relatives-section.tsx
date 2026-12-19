@@ -33,7 +33,7 @@ export function RelativesSection() {
 
         <FadeUp className="w-full pt-1">
           <aside aria-labelledby="tahuko-heading" className="flex w-full flex-col">
-            <div className="relative overflow-hidden rounded-3xl border border-accent/35 bg-gradient-to-br from-dark via-dark-card to-dark px-5 py-6 text-center shadow-[0_18px_40px_-20px_rgba(0,0,0,0.85)]">
+            <div className="relative overflow-hidden rounded-3xl border border-accent/35 bg-gradient-to-br from-dark via-dark-card to-dark px-5 py-6 text-center shadow-[0_18px_40px_-20px_var(--card-shadow)]">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
@@ -44,7 +44,7 @@ export function RelativesSection() {
                   {blessings.tahuko.heading}
                 </h2>
               </span>
-              <div className="mt-3.5 flex flex-col gap-1.5 text-sm leading-relaxed text-cream/95">
+              <div className="mt-3.5 flex flex-col gap-1.5 text-sm leading-relaxed text-on-dark/95">
                 {blessings.tahuko.lines.map((line) => (
                   <p key={line} className="text-pretty">
                     {line}

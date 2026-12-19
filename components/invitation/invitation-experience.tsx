@@ -4,6 +4,7 @@ import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll 
 import type { ReactNode } from 'react'
 import { HeroSection } from './hero-section'
 import { MusicToggle } from './music-toggle'
+import { ThemeSwitcher } from './theme-switcher'
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
@@ -36,6 +37,7 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
         <HeroSection />
         {children}
       </main>
+      <ThemeSwitcher />
       <MusicToggle />
     </MotionConfig>
   )
