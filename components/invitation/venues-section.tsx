@@ -71,7 +71,7 @@ export function VenuesSection() {
                     {/* Clean minimalist typography */}
                     <div className="flex min-w-0 flex-1 flex-col gap-1 text-left">
                       <div className="flex items-center gap-2">
-                        <span className="font-serif text-xs font-bold tracking-widest text-accent">{num}</span>
+                        <span className="font-serif text-xs font-bold tracking-widest text-heading/65">{num}</span>
                         <span aria-hidden className="h-px w-6 bg-accent/55" />
                       </div>
                       <h3 className="font-serif text-lg font-bold leading-snug text-heading">{venue.title}</h3>

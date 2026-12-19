@@ -1,8 +1,6 @@
 'use client'
 
-import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
-import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { BrassDiya } from '@/components/assets/brass-diya'
 import { GoldSparkles } from '@/components/assets/gold-sparkles'
 import { JharokhaGanesh } from '@/components/assets/jharokha-ganesh'
@@ -11,7 +9,6 @@ import { Peacock } from '@/components/assets/peacock'
 import { TempleBell } from '@/components/assets/temple-bell'
 import { WaveDivider } from '@/components/assets/wave-divider'
 import { content } from '@/lib/content'
-import { extras } from '@/lib/invitation-extras'
 import { Emblem, TicketBadge } from './primitives'
 
 const reveal = {
@@ -21,31 +18,6 @@ const reveal = {
     y: 0,
     transition: { delay: 0.45 + i * 0.14, duration: 0.75, ease: [0.22, 1, 0.36, 1] as const },
   }),
-}
-
-function ScrollHint() {
-  const { scrollY } = useScroll()
-  const [visible, setVisible] = useState(true)
-  useMotionValueEvent(scrollY, 'change', (y) => setVisible(y < 40))
-
-  return (
-    <motion.div
-      aria-hidden
-      className="absolute inset-x-0 bottom-12 z-20 flex justify-center"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: visible ? 1 : 0 }}
-      transition={{ duration: 0.4, delay: visible ? 1.5 : 0 }}
-    >
-      <motion.div
-        className="flex flex-col items-center gap-0.5 rounded-full border border-accent/30 bg-dark/80 px-3.5 py-1.5 text-accent backdrop-blur-sm"
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <span className="text-xs font-medium tracking-wide">{extras.hero.scrollHint}</span>
-        <ChevronDown className="size-4" />
-      </motion.div>
-    </motion.div>
-  )
 }
 
 export function HeroSection() {
@@ -70,7 +42,7 @@ export function HeroSection() {
         <MarigoldToran className="w-full" />
       </motion.div>
 
-      <div className="relative z-10 flex flex-1 items-center justify-center px-5 pb-24 pt-20">
+      <div className="relative z-10 flex flex-1 items-center justify-center px-5 pb-20 pt-20">
         <motion.div custom={0} variants={reveal} initial="hidden" animate="show" className="relative w-[84%]">
           {/* Modern double-hairline royal arch card */}
           <div className="arch-tall relative border border-accent/55 bg-dark-card/55 p-1.5 shadow-[0_8px_22px_-12px_var(--card-shadow)] backdrop-blur-md">
@@ -109,7 +81,6 @@ export function HeroSection() {
 
       <Peacock className="absolute bottom-8 left-0 z-10 h-20 w-24 drop-shadow-md" />
       <Peacock className="absolute bottom-8 right-0 z-10 h-20 w-24 -scale-x-100 drop-shadow-md" />
-      <ScrollHint />
       <WaveDivider fill="cream" className="relative z-10" />
     </header>
   )
