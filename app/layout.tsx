@@ -28,7 +28,6 @@ const greatVibes = Great_Vibes({
 export const metadata: Metadata = {
   title: content.meta.title,
   description: content.meta.description,
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
